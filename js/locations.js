@@ -4,96 +4,96 @@ export const LOCATIONS = [
     {
         name: 'Dadar',
         distance: 0,
-        skyColor: '#FF6B35',      // Vibrant orange sunrise
-        groundColor: '#1a1a2e',
+        skyColor: '#F4A574',      // Soft warm peach sunrise
+        groundColor: '#2D2A4A',   // Soft muted purple-gray
         landmark: 'station',
         difficulty: 'easy'
     },
     {
         name: 'Prabhadevi',
         distance: 500,
-        skyColor: '#FF8C42',      // Warm orange
-        groundColor: '#16213e',
+        skyColor: '#F7B385',      // Warm apricot
+        groundColor: '#352F5A',   // Muted lavender-gray
         landmark: 'temple',
         difficulty: 'easy'
     },
     {
         name: 'Worli',
         distance: 1200,
-        skyColor: '#00D9FF',      // Bright cyan/teal
-        groundColor: '#0f0f23',
+        skyColor: '#E8A0BF',      // Soft dusty rose
+        groundColor: '#2D2A4A',
         landmark: 'sealink',
         difficulty: 'easy'
     },
     {
         name: 'Haji Ali',
         distance: 2000,
-        skyColor: '#4ECDC4',      // Turquoise
-        groundColor: '#1a1a2e',
+        skyColor: '#D4A5C9',      // Soft mauve
+        groundColor: '#352F5A',
         landmark: 'mosque',
         difficulty: 'medium'
     },
     {
         name: 'Pedder Road',
         distance: 3000,
-        skyColor: '#A855F7',      // Vibrant purple
-        groundColor: '#0f0f23',
+        skyColor: '#C9A0DC',      // Soft lavender
+        groundColor: '#2D2A4A',
         landmark: 'buildings',
         difficulty: 'medium'
     },
     {
         name: 'Tardeo',
         distance: 4200,
-        skyColor: '#FF4757',      // Bright red
-        groundColor: '#1a1a2e',
+        skyColor: '#F4A0A0',      // Soft coral pink
+        groundColor: '#352F5A',
         landmark: 'junction',
         difficulty: 'medium-hard'
     },
     {
         name: 'Kemps Corner',
         distance: 5500,
-        skyColor: '#FFD93D',      // Bright yellow
-        groundColor: '#16213e',
+        skyColor: '#FFD4A3',      // Soft golden peach
+        groundColor: '#2D2A4A',
         landmark: 'flyover',
         difficulty: 'hard'
     },
     {
         name: 'Nepean Sea Road',
         distance: 7000,
-        skyColor: '#6BCB77',      // Bright green
-        groundColor: '#0f0f23',
+        skyColor: '#A8D4C4',      // Soft sage green
+        groundColor: '#352F5A',
         landmark: 'coast',
         difficulty: 'hard'
     },
     {
         name: 'Malabar Hill',
         distance: 9000,
-        skyColor: '#2ECC71',      // Emerald green
-        groundColor: '#1a1a2e',
+        skyColor: '#B5D8C7',      // Soft mint
+        groundColor: '#2D2A4A',
         landmark: 'trees',
         difficulty: 'very-hard'
     },
     {
         name: 'Marine Drive',
         distance: 11500,
-        skyColor: '#3B82F6',      // Bright blue
-        groundColor: '#0f0f23',
+        skyColor: '#A8C5E2',      // Soft powder blue
+        groundColor: '#352F5A',
         landmark: 'queens-necklace',
         difficulty: 'very-hard'
     },
     {
         name: 'Nariman Point',
         distance: 14500,
-        skyColor: '#EC4899',      // Hot pink
-        groundColor: '#1a1a2e',
+        skyColor: '#E8B4D4',      // Soft pink
+        groundColor: '#2D2A4A',
         landmark: 'skyline',
         difficulty: 'extreme'
     },
     {
         name: 'Colaba',
         distance: 18000,
-        skyColor: '#F43F5E',      // Rose red - LEGENDARY!
-        groundColor: '#0f0f23',
+        skyColor: '#F4B8C5',      // Soft rose - LEGENDARY!
+        groundColor: '#352F5A',
         landmark: 'gateway',
         difficulty: 'legendary'
     }

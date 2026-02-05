@@ -1,8 +1,15 @@
-// Obstacles Module - Mumbai-inspired obstacles
+// Obstacles Module - Mumbai-inspired obstacles with cozy aesthetic
 
 import { randomChoice, randomRange } from './utils.js';
 
-const OBSTACLE_TYPES = ['cone', 'puddle', 'coffee', 'stress'];
+const OBSTACLE_TYPES = ['cone', 'puddle', 'coffee', 'stressBlob'];
+
+// Cute stress blob color variants
+const BLOB_COLORS = [
+    { main: '#E8A0B8', dark: '#D4849E', light: '#F5C4D4', name: 'pink' },    // Soft pink
+    { main: '#A0C4E8', dark: '#84A8D4', light: '#C4D8F5', name: 'blue' },    // Soft blue
+    { main: '#C4A0E8', dark: '#A884D4', light: '#D8C4F5', name: 'lavender' } // Soft lavender
+];
 
 export class Obstacle {
     constructor(x, groundY, type = null) {
@@ -12,14 +19,18 @@ export class Obstacle {
         this.width = 40;
         this.height = 40;
         this.y = groundY - this.getHeight();
+
+        // Assign random blob color for stress blobs
+        this.blobColor = randomChoice(BLOB_COLORS);
+        this.animOffset = Math.random() * Math.PI * 2;
     }
 
     getHeight() {
         switch (this.type) {
-            case 'cone': return 45;
-            case 'puddle': return 15;
-            case 'coffee': return 35;
-            case 'stress': return 50;
+            case 'cone': return 48;
+            case 'puddle': return 12;
+            case 'coffee': return 42;
+            case 'stressBlob': return 52;
             default: return 40;
         }
     }
@@ -39,8 +50,8 @@ export class Obstacle {
             case 'coffee':
                 this.drawCoffee(ctx);
                 break;
-            case 'stress':
-                this.drawStressMonster(ctx);
+            case 'stressBlob':
+                this.drawStressBlob(ctx);
                 break;
         }
     }
@@ -49,65 +60,71 @@ export class Obstacle {
         const x = this.x;
         const y = this.groundY;
 
-        // Glow effect
-        ctx.shadowColor = '#FF4500';
-        ctx.shadowBlur = 15;
+        // Soft shadow instead of glow
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.2)';
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 4;
 
-        // Cone body - BRIGHT ORANGE
-        ctx.fillStyle = '#FF6B00';
+        // Cone body - Soft warm orange
+        ctx.fillStyle = '#F4A574';
         ctx.beginPath();
-        ctx.moveTo(x, y - 50);
-        ctx.lineTo(x - 22, y);
-        ctx.lineTo(x + 22, y);
+        ctx.moveTo(x, y - 48);
+        ctx.quadraticCurveTo(x - 5, y - 25, x - 20, y);
+        ctx.lineTo(x + 20, y);
+        ctx.quadraticCurveTo(x + 5, y - 25, x, y - 48);
         ctx.closePath();
         ctx.fill();
 
-        // White stripes - more visible
         ctx.shadowBlur = 0;
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(x - 15, y - 38, 30, 8);
-        ctx.fillRect(x - 12, y - 22, 24, 7);
+        ctx.shadowOffsetY = 0;
 
-        // Base
-        ctx.fillStyle = '#FF3300';
-        ctx.fillRect(x - 26, y - 5, 52, 10);
+        // White stripes - soft cream
+        ctx.fillStyle = '#FFF8F0';
+        ctx.fillRect(x - 13, y - 36, 26, 7);
+        ctx.fillRect(x - 10, y - 22, 20, 6);
 
-        ctx.shadowBlur = 0;
+        // Rounded base
+        ctx.fillStyle = '#E08850';
+        ctx.beginPath();
+        ctx.ellipse(x, y - 2, 24, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
     }
 
     drawPuddle(ctx) {
         const x = this.x;
         const y = this.groundY;
 
-        // Glow effect
-        ctx.shadowColor = '#00BFFF';
-        ctx.shadowBlur = 20;
+        // Soft shadow
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.15)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
 
-        // Main puddle - BRIGHT CYAN
-        ctx.fillStyle = '#00D4FF';
+        // Main puddle - Soft sky blue
+        ctx.fillStyle = '#A8D4E8';
         ctx.beginPath();
-        ctx.ellipse(x, y - 3, 40, 14, 0, 0, Math.PI * 2);
+        ctx.ellipse(x, y - 3, 38, 12, 0, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
 
-        // Inner darker area
-        ctx.fillStyle = '#0099CC';
+        // Inner lighter area
+        ctx.fillStyle = '#C4E4F4';
         ctx.beginPath();
-        ctx.ellipse(x, y - 2, 28, 9, 0, 0, Math.PI * 2);
+        ctx.ellipse(x - 5, y - 4, 22, 7, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Ripples - white
-        ctx.strokeStyle = '#FFFFFF';
+        // Soft ripples
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.ellipse(x - 12, y - 5, 12, 5, 0, 0, Math.PI * 2);
+        ctx.ellipse(x - 10, y - 5, 10, 4, 0, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Reflection shine
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+        // Shine highlight
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
         ctx.beginPath();
-        ctx.ellipse(x + 12, y - 6, 10, 4, 0, 0, Math.PI * 2);
+        ctx.ellipse(x + 10, y - 6, 8, 3, 0, 0, Math.PI * 2);
         ctx.fill();
     }
 
@@ -115,108 +132,140 @@ export class Obstacle {
         const x = this.x;
         const y = this.groundY;
 
-        // Glow effect
-        ctx.shadowColor = '#8B4513';
-        ctx.shadowBlur = 15;
+        // Soft shadow
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.2)';
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 4;
 
-        // Spill - DARKER BROWN with glow
-        ctx.fillStyle = '#CD853F';
+        // Spill - Soft caramel
+        ctx.fillStyle = '#D4A574';
         ctx.beginPath();
-        ctx.ellipse(x + 18, y - 3, 25, 10, 0.3, 0, Math.PI * 2);
+        ctx.ellipse(x + 16, y - 3, 22, 8, 0.3, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.shadowBlur = 0;
-
-        // Cup - WHITE with outline
-        ctx.fillStyle = '#FFFFFF';
-        ctx.strokeStyle = '#333';
-        ctx.lineWidth = 2;
+        // Cup - Soft cream with rounded shape
+        ctx.fillStyle = '#FFF8F0';
         ctx.beginPath();
-        ctx.moveTo(x - 14, y - 40);
-        ctx.lineTo(x - 10, y - 5);
+        ctx.moveTo(x - 12, y - 38);
+        ctx.quadraticCurveTo(x - 14, y - 20, x - 10, y - 5);
         ctx.lineTo(x + 10, y - 5);
-        ctx.lineTo(x + 14, y - 40);
+        ctx.quadraticCurveTo(x + 14, y - 20, x + 12, y - 38);
         ctx.closePath();
         ctx.fill();
-        ctx.stroke();
 
-        // Cup band - GREEN (Starbucks style)
-        ctx.fillStyle = '#00704A';
-        ctx.fillRect(x - 12, y - 28, 24, 14);
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+
+        // Cup sleeve - Soft sage green
+        ctx.fillStyle = '#A8C4A8';
+        ctx.beginPath();
+        ctx.moveTo(x - 11, y - 28);
+        ctx.quadraticCurveTo(x - 12, y - 20, x - 10, y - 14);
+        ctx.lineTo(x + 10, y - 14);
+        ctx.quadraticCurveTo(x + 12, y - 20, x + 11, y - 28);
+        ctx.closePath();
+        ctx.fill();
 
         // Coffee inside
-        ctx.fillStyle = '#3D2314';
+        ctx.fillStyle = '#8B6B4A';
         ctx.beginPath();
-        ctx.ellipse(x, y - 36, 12, 5, 0, 0, Math.PI * 2);
+        ctx.ellipse(x, y - 35, 10, 4, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Lid - BLACK
-        ctx.fillStyle = '#1a1a1a';
-        ctx.fillRect(x - 15, y - 44, 30, 7);
+        // Soft rounded lid
+        ctx.fillStyle = '#E8E0D8';
         ctx.beginPath();
-        ctx.arc(x, y - 44, 15, Math.PI, 0);
+        ctx.ellipse(x, y - 40, 13, 5, 0, 0, Math.PI * 2);
         ctx.fill();
+        ctx.fillRect(x - 13, y - 42, 26, 4);
     }
 
-    drawStressMonster(ctx) {
+    drawStressBlob(ctx) {
         const x = this.x;
         const y = this.groundY;
-        const wobble = Math.sin(Date.now() * 0.01) * 3;
+        const time = Date.now() * 0.002 + this.animOffset;
 
-        // Glow effect - ANGRY RED
-        ctx.shadowColor = '#FF0066';
-        ctx.shadowBlur = 25;
+        // Gentle breathing animation
+        const breathe = Math.sin(time) * 2;
+        const squish = 1 + Math.sin(time * 2) * 0.03;
 
-        // Body - BRIGHT MAGENTA/PINK
-        ctx.fillStyle = '#FF1493';
+        // Soft shadow
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.15)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 5;
+
+        // Main body - Soft rounded blob shape
+        ctx.fillStyle = this.blobColor.main;
         ctx.beginPath();
-        ctx.arc(x, y - 28 + wobble, 32, 0, Math.PI * 2);
+        ctx.ellipse(x, y - 24 + breathe, 30 * squish, 26 / squish, 0, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
 
-        // Dark spots
-        ctx.fillStyle = '#C71585';
+        // Body highlight (top)
+        ctx.fillStyle = this.blobColor.light;
         ctx.beginPath();
-        ctx.arc(x - 14, y - 20, 10, 0, Math.PI * 2);
-        ctx.arc(x + 12, y - 35, 8, 0, Math.PI * 2);
+        ctx.ellipse(x - 5, y - 35 + breathe, 18, 10, -0.3, 0, Math.PI * 2);
         ctx.fill();
 
-        // Eyes - BIG WHITE
+        // Subtle darker area
+        ctx.fillStyle = this.blobColor.dark;
+        ctx.beginPath();
+        ctx.ellipse(x + 8, y - 12 + breathe, 12, 8, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cute sleepy eyes - half closed
+        const eyeY = y - 28 + breathe;
+
+        // Eye whites (smaller, rounder)
         ctx.fillStyle = '#FFFFFF';
         ctx.beginPath();
-        ctx.ellipse(x - 12, y - 32 + wobble, 12, 14, 0, 0, Math.PI * 2);
-        ctx.ellipse(x + 12, y - 32 + wobble, 12, 14, 0, 0, Math.PI * 2);
+        ctx.ellipse(x - 10, eyeY, 9, 7, 0, 0, Math.PI * 2);
+        ctx.ellipse(x + 10, eyeY, 9, 7, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Pupils (looking at player)
-        ctx.fillStyle = '#2c2c2c';
+        // Sleepy eyelids (droopy top)
+        ctx.fillStyle = this.blobColor.main;
         ctx.beginPath();
-        ctx.arc(x - 12, y - 28 + wobble, 5, 0, Math.PI * 2);
-        ctx.arc(x + 8, y - 28 + wobble, 5, 0, Math.PI * 2);
+        ctx.ellipse(x - 10, eyeY - 4, 10, 6, 0, Math.PI * 0.8, Math.PI * 0.2, true);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(x + 10, eyeY - 4, 10, 6, 0, Math.PI * 0.8, Math.PI * 0.2, true);
         ctx.fill();
 
-        // Angry eyebrows
-        ctx.strokeStyle = '#2c2c2c';
-        ctx.lineWidth = 4;
+        // Pupils (small, looking slightly down - sleepy)
+        ctx.fillStyle = '#4A4A5A';
+        ctx.beginPath();
+        ctx.arc(x - 10, eyeY + 1, 4, 0, Math.PI * 2);
+        ctx.arc(x + 10, eyeY + 1, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tiny eye shine
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(x - 8, eyeY - 1, 1.5, 0, Math.PI * 2);
+        ctx.arc(x + 12, eyeY - 1, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Sleepy/content mouth - small gentle curve
+        ctx.strokeStyle = '#6A5A6A';
+        ctx.lineWidth = 2;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(x - 20, y - 38 + wobble);
-        ctx.lineTo(x - 5, y - 42 + wobble);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(x + 20, y - 38 + wobble);
-        ctx.lineTo(x + 5, y - 42 + wobble);
+        ctx.arc(x, y - 14 + breathe, 5, 0.2, Math.PI - 0.2);
         ctx.stroke();
 
-        // Grumpy mouth
+        // Rosy cheeks
+        ctx.fillStyle = 'rgba(255, 150, 150, 0.4)';
         ctx.beginPath();
-        ctx.arc(x, y - 12 + wobble, 8, Math.PI + 0.5, -0.5);
-        ctx.stroke();
+        ctx.ellipse(x - 18, y - 20 + breathe, 6, 4, 0, 0, Math.PI * 2);
+        ctx.ellipse(x + 18, y - 20 + breathe, 6, 4, 0, 0, Math.PI * 2);
+        ctx.fill();
     }
 
     getBounds() {
-        let hitboxReduction = 8; // Make hitbox slightly smaller than visual
+        let hitboxReduction = 10; // Generous hitbox for cozy gameplay
         return {
             x: this.x - this.width / 2 + hitboxReduction,
             y: this.y + hitboxReduction,

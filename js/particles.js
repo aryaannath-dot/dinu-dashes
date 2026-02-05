@@ -186,7 +186,8 @@ export class EmoteSystem {
     }
 
     getRandomColor() {
-        const colors = ['#FFD700', '#FF6B9D', '#00FF88', '#00D9FF', '#FF4757', '#FFFA65'];
+        // Soft, cozy color palette
+        const colors = ['#F4A574', '#E8A0B8', '#C9A0DC', '#A8D4C4', '#A8C5E2', '#FFD4A3'];
         return colors[Math.floor(Math.random() * colors.length)];
     }
 
@@ -212,22 +213,17 @@ export class EmoteSystem {
             ctx.rotate(e.rotation);
             ctx.scale(e.scale, e.scale);
 
-            // Big bold font
-            ctx.font = 'bold 32px "Impact", "Arial Black", sans-serif';
+            // Soft, rounded font
+            ctx.font = '600 26px "Nunito", "Segoe UI", sans-serif';
             ctx.textBaseline = 'middle';
 
-            // Outer glow
+            // Soft glow
             ctx.shadowColor = e.color;
-            ctx.shadowBlur = 20;
+            ctx.shadowBlur = 15;
 
-            // Black outline
-            ctx.strokeStyle = '#000';
-            ctx.lineWidth = 6;
-            ctx.strokeText(e.text, 0, 0);
-
-            // White inner stroke
-            ctx.strokeStyle = '#fff';
-            ctx.lineWidth = 3;
+            // Soft outline
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.lineWidth = 4;
             ctx.strokeText(e.text, 0, 0);
 
             // Colored fill
